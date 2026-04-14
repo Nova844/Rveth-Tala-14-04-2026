@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice {{ invoice.invoice_number }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            margin: 0;
+            padding: 40px;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        /* --- Layout Utilities --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-bold {
+            font-weight: bold;
+        }
+
+        .text-blue {
+            color: #003366;
+        }
+
+        /* --- Header Section --- */
+        .brand-section {
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .company-details h2 {
+            margin: 0 0 5px 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .company-details p {
+            margin: 2px 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .logo-box {
+            max-width: 250px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        /* --- Title & Meta --- */
+        .doc-title {
+            font-size: 36px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #003366;
+            /* Deep Blue */
+            margin-bottom: 5px;
+            text-align: right;
+            letter-spacing: 2px;
+        }
+
+        .meta-table {
+            float: right;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .meta-table td {
+            padding: 4px 0 4px 20px;
+        }
+
+        .meta-label {
+            font-weight: bold;
+            color: #003366;
+        }
+
+        /* --- Address Section --- */
+        .bill-to {
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        .bill-to h3 {
+            color: #003366;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* --- Items Table --- */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .items-table th {
+            background-color: #003366;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+            padding: 12px 15px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .items-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .items-table tr:last-child td {
+            border-bottom: 2px solid #003366;
+        }
+
+        /* --- Totals Section --- */
+        .totals-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .totals-table {
+            width: 350px;
+            border-collapse: collapse;
+        }
+
+        .totals-table td {
+            padding: 8px 0;
+            text-align: right;
+        }
+
+        .totals-table .label {
+            color: #333;
+            padding-right: 20px;
+        }
+
+        .grand-total-row td {
+            padding-top: 15px;
+            padding-bottom: 15px;
+            border-top: 2px solid #003366;
+            border-bottom: 2px solid #003366;
+            color: #003366;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* --- Banking / Payment Info --- */
+        .payment-info-box {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            /* Light gray background */
+            border-left: 4px solid #003366;
+            width: 60%;
+            /* Only take up part of the width */
+        }
+
+        .payment-info-box h4 {
+            margin: 0 0 10px 0;
+            color: #003366;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .payment-info-box p {
+            margin: 2px 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        /* --- Footer / Notes --- */
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .notes-section h4 {
+            color: #003366;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .notes-text {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            /* Preserve line breaks */
+        }
+
+        .contact-info {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Top Section: Company Info & Logo -->
+        <div class="row brand-section">
+            <div class="col company-details">
+                <h2>{{ invoice.business_name }}</h2>
+                {% if invoice.business_address %}
+                <p style="white-space: pre-line">{{ invoice.business_address }}</p>
+                {% endif %}
+                {% if invoice.business_phone %}
+                <p>Phone: {{ invoice.business_phone }}</p>
+                {% endif %}
+                {% if invoice.business_email %}
+                <p>Email: {{ invoice.business_email }}</p>
+                {% endif %}
+                {% if invoice.vat_number %}
+                <p><strong>VAT No:</strong> {{ invoice.vat_number }}</p>
+                {% endif %}
+            </div>
+
+            <div class="col text-right">
+                {% if invoice.logo_url %}
+                <img src="{{ invoice.logo_url }}" alt="Logo" class="logo-box">
+                {% else %}
+                <div style="height: 60px;"></div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Title & Document Meta -->
+        <div class="row">
+            <div class="col bill-to">
+                {% if invoice.customer_name %}
+                <h3>Billed To</h3>
+                <div style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">
+                    {{ invoice.customer_name }}
+                </div>
+                {% if invoice.customer_address %}
+                <div style="color: #555; margin-bottom: 4px; white-space: pre-line;">{{ invoice.customer_address }}
+                </div>
+                {% endif %}
+                {% if invoice.customer_email %}
+                <div style="color: #555;">{{ invoice.customer_email }}</div>
+                {% endif %}
+                {% if invoice.customer_phone %}
+                <div style="color: #555;">{{ invoice.customer_phone }}</div>
+                {% endif %}
+                {% endif %}
+            </div>
+
+            <div class="col">
+                <div class="doc-title">INVOICE</div>
+                <table class="meta-table">
+                    <tr>
+                        <td class="meta-label">Invoice #</td>
+                        <td>{{ invoice.invoice_number }}</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Date</td>
+                        <td>{{ invoice.invoice_date }}</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Due Date</td>
+                        <td>{{ invoice.due_date }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width: 50%;">Description</th>
+                    <th style="width: 10%; text-align: center;">QTY</th>
+                    <th style="width: 20%; text-align: right;">Unit Price</th>
+                    <th style="width: 20%; text-align: right;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in invoice.line_items %}
+                <tr>
+                    <td>
+                        <strong>{{ item.name or item.description }}</strong>
+                        {% if item.name and item.description and item.name != item.description %}
+                        <br><span style="font-size: 12px; color: #777;">{{ item.description }}</span>
+                        {% endif %}
+                        {% if item.sku %}
+                        <br><span style="font-size: 11px; color: #999;">SKU: {{ item.sku }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="text-align: center;">{{ item.quantity }}</td>
+                    <td style="text-align: right;">
+                        {{ invoice.currency_symbol }} {{ "%.2f"|format(item.unit_price|float) }}
+                    </td>
+                    <td style="text-align: right;">
+                        {{ invoice.currency_symbol }} {{ "%.2f"|format(item.amount|float) }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Totals Section -->
+        <div class="totals-section">
+            <table class="totals-table">
+                <tr>
+                    <td class="label">Subtotal</td>
+                    <td>{{ invoice.currency_symbol }} {{ "%.2f"|format(invoice.subtotal|float) }}</td>
+                </tr>
+
+                {% if invoice.tax_amount and invoice.tax_amount > 0 %}
+                <tr>
+                    <td class="label">Tax {% if invoice.tax_rate %}({{ invoice.tax_rate * 100 }}%){% endif %}</td>
+                    <td>{{ invoice.currency_symbol }} {{ "%.2f"|format(invoice.tax_amount|float) }}</td>
+                </tr>
+                {% endif %}
+
+                {% if invoice.discount_amount and invoice.discount_amount > 0 %}
+                <tr>
+                    <td class="label" style="color: #dc3545;">Discount</td>
+                    <td style="color: #dc3545;">-{{ invoice.currency_symbol }} {{
+                        "%.2f"|format(invoice.discount_amount|float) }}</td>
+                </tr>
+                {% endif %}
+
+                <tr class="grand-total-row">
+                    <td class="label">Total Due ({{ invoice.currency_code or 'NGN' }})</td>
+                    <td>{{ invoice.currency_symbol }} {{ "%.2f"|format(invoice.total_amount|float) }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Bank Details Section -->
+        {% if invoice.account_number %}
+        <div class="payment-info-box">
+            <h4>Payment Instructions</h4>
+            <div class="payment-details">
+                {% if invoice.bank_name %}
+                <p><strong>Bank:</strong> {{ invoice.bank_name }}</p>
+                {% endif %}
+                {% if invoice.account_name %}
+                <p><strong>Account Name:</strong> {{ invoice.account_name }}</p>
+                {% endif %}
+                <p><strong>Account Number:</strong> {{ invoice.account_number }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Footer / Notes -->
+        <div class="footer">
+            {% if invoice.notes %}
+            <div class="notes-section">
+                <h4>Notes</h4>
+                <p class="notes-text">{{ invoice.notes }}</p>
+            </div>
+            {% endif %}
+
+            <div class="contact-info">
+                Thank you for your business!
+                <br>
+                {% if invoice.business_email or invoice.business_phone %}
+                Questions? Contact us at {{ invoice.business_email or invoice.business_phone }}
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

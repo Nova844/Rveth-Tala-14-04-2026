@@ -1,0 +1,418 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Document Generation API",
+    "version": "2.1.0",
+    "description": "API for creating documents like invoices and receipts. The service automatically enriches documents with business context."
+  },
+  "paths": {
+    "/document": {
+      "post": {
+        "summary": "Perform a document action (Create Invoice, Create Receipt)",
+        "description": "A unified endpoint to generate documents. You must specify the 'action_type' and populate the corresponding details object (invoice_details or receipt_details).",
+        "operationId": "handleDocumentAction",
+        "tags": [
+          "Documents"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnifiedDocumentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Action completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or missing required details for the selected action_type"
+          }
+        }
+      },
+      "get": {
+        "summary": "Query and retrieve existing documents",
+        "description": "Retrieves a list of past invoices or receipts based on filters like date range, type, or specific document numbers.",
+        "operationId": "getDocuments",
+        "tags": [
+          "Documents"
+        ],
+        "parameters": [
+          {
+            "name": "business_id",
+            "in": "query",
+            "required": true,
+            "description": "The business UUID to filter documents for.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "document_type",
+            "in": "query",
+            "required": true,
+            "description": "The type of documents to list.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "invoice",
+                "receipt"
+              ]
+            }
+          },
+          {
+            "name": "document_number",
+            "in": "query",
+            "required": false,
+            "description": "Search for a specific document by its visible ID (e.g., 'INV-2024-001').",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "description": "Filter start date (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "description": "Filter end date (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max records to return. Defaults to 10.",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of documents found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetDocumentsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UnifiedDocumentRequest": {
+        "type": "object",
+        "required": [
+          "action_type",
+          "business_id"
+        ],
+        "properties": {
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "GENERATE_INVOICE",
+              "GENERATE_RECEIPT"
+            ],
+            "description": "Determines which document operation to perform."
+          },
+          "business_id": {
+            "type": "string",
+            "description": "The UUID of the business context for this operation."
+          },
+          "invoice_details": {
+            "type": "object",
+            "description": "REQUIRED if action_type is GENERATE_INVOICE. Contains all data needed to build an invoice.",
+            "properties": {
+              "invoice_number": {
+                "type": "string"
+              },
+              "invoice_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "due_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "customer_name": {
+                "type": "string"
+              },
+              "customer_address": {
+                "type": "string"
+              },
+              "customer_email": {
+                "type": "string",
+                "format": "email"
+              },
+              "customer_phone": {
+                "type": "string"
+              },
+              "currency_code": {
+                "type": "string",
+                "description": "3-letter currency code, e.g. 'KES', 'USD'."
+              },
+              "notes": {
+                "type": "string"
+              },
+              "tax_rate": {
+                "type": "number",
+                "description": "Decimal format (e.g., 0.07 for 7%)"
+              },
+              "subtotal_amount": {
+                "type": "number",
+                "description": "Total before tax and discounts."
+              },
+              "tax_amount": {
+                "type": "number",
+                "description": "Total tax amount on the invoice."
+              },
+              "discount_amount": {
+                "type": "number",
+                "description": "Total discount applied to the invoice."
+              },
+              "line_items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LineItem"
+                }
+              },
+              "doc_metadata": {
+                "$ref": "#/components/schemas/DocumentMetadata"
+              }
+            }
+          },
+          "receipt_details": {
+            "type": "object",
+            "description": "REQUIRED if action_type is GENERATE_RECEIPT. Contains all data needed to build a receipt.",
+            "properties": {
+              "receipt_number": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "customer_name": {
+                "type": "string"
+              },
+              "customer_address": {
+                "type": "string"
+              },
+              "customer_email": {
+                "type": "string",
+                "format": "email"
+              },
+              "customer_phone": {
+                "type": "string"
+              },
+              "currency_code": {
+                "type": "string",
+                "description": "3-letter currency code, e.g. 'KES', 'USD'."
+              },
+              "amount_paid": {
+                "type": "number",
+                "description": "Total amount paid (after discount and tax)"
+              },
+              "payment_method": {
+                "type": "string",
+                "description": "e.g., 'Credit Card', 'Cash', 'Bank Transfer', 'Mpesa'"
+              },
+              "description": {
+                "type": "string",
+                "description": "What was paid for? Short human-readable description."
+              },
+              "line_items": {
+                "type": "array",
+                "description": "Optional itemised breakdown of what was paid for.",
+                "items": {
+                  "$ref": "#/components/schemas/LineItem"
+                }
+              },
+              "tax_rate": {
+                "type": "number",
+                "description": "Decimal format (e.g., 0.07 for 7%)"
+              },
+              "subtotal_amount": {
+                "type": "number",
+                "description": "Total before tax and discounts."
+              },
+              "tax_amount": {
+                "type": "number",
+                "description": "Total tax amount on the invoice."
+              },
+              "discount_amount": {
+                "type": "number",
+                "description": "Total discount applied to the invoice."
+              },
+              "doc_metadata": {
+                "$ref": "#/components/schemas/DocumentMetadata"
+              }
+            }
+          }
+        }
+      },
+      "DocumentResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Success or Error"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human readable result message"
+          },
+          "document_id": {
+            "type": "string",
+            "description": "UUID of the created record"
+          },
+          "download_url": {
+            "type": "string",
+            "description": "S3 Presigned URL to view the generated PDF"
+          }
+        }
+      },
+      "GetDocumentsResponse": {
+        "type": "object",
+        "properties": {
+          "total_count": {
+            "type": "integer"
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentSummary"
+            }
+          }
+        }
+      },
+      "DocumentSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "customer": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "download_url": {
+            "type": "string"
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "invoice",
+              "receipt"
+            ],
+            "description": "Type of the document."
+          }
+        }
+      },
+      "LineItem": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name of the item."
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed description of the item."
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "discount": {
+            "type": "number",
+            "description": "Discount applied to this line, if any."
+          },
+          "tax_rate": {
+            "type": "number",
+            "description": "Tax rate for this line (e.g. 0.16 for 16%)."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Total line amount after tax/discount if applicable."
+          }
+        }
+      },
+      "DocumentMetadata": {
+        "type": "object",
+        "description": "Arbitrary metadata and AI enrichment info.",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Origin of the document (e.g., 'whatsapp', 'email', 'manual')."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ai_summary": {
+            "type": "string",
+            "description": "AI-generated summary of the document."
+          },
+          "ai_entities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Key entities extracted by AI, such as products or categories."
+          },
+          "raw_payload": {
+            "description": "Raw payload used to generate this document (e.g., original chat message or form data).",
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

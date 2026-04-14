@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt {{ receipt.receipt_number }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.5;
+            margin: 0;
+            padding: 40px;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        /* --- Layout Utilities --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-bold {
+            font-weight: bold;
+        }
+
+        .text-blue {
+            color: #003366;
+        }
+
+        /* Corporate Blue matches reference */
+
+        /* --- Header Section --- */
+        .brand-section {
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .company-details h2 {
+            margin: 0 0 5px 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .company-details p {
+            margin: 2px 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .logo-box {
+            max-width: 250px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        /* --- Title & Meta --- */
+        .doc-title {
+            font-size: 36px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #003366;
+            /* Deep Blue */
+            margin-bottom: 5px;
+            text-align: right;
+            letter-spacing: 2px;
+        }
+
+        .meta-table {
+            float: right;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        .meta-table td {
+            padding: 4px 0 4px 20px;
+        }
+
+        .meta-label {
+            font-weight: bold;
+            color: #003366;
+        }
+
+        /* --- Address Section --- */
+        .bill-to {
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        .bill-to h3 {
+            color: #003366;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* --- Items Table --- */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .items-table th {
+            background-color: #003366;
+            /* Deep Blue Header */
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+            padding: 12px 15px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .items-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .items-table tr:last-child td {
+            border-bottom: 2px solid #003366;
+        }
+
+        /* --- Totals Section --- */
+        .totals-section {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .totals-table {
+            width: 350px;
+            border-collapse: collapse;
+        }
+
+        .totals-table td {
+            padding: 8px 0;
+            text-align: right;
+        }
+
+        .totals-table .label {
+            color: #333;
+            padding-right: 20px;
+        }
+
+        .grand-total-row td {
+            padding-top: 15px;
+            padding-bottom: 15px;
+            border-top: 2px solid #003366;
+            border-bottom: 2px solid #003366;
+            color: #003366;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* --- Footer / Notes --- */
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .notes-section h4 {
+            color: #003366;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .notes-text {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            /* Preserve line breaks */
+        }
+
+        .contact-info {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin-top: 30px;
+        }
+
+        /* Helper for payment method badge */
+        .payment-badge {
+            background: #f0f4f8;
+            color: #003366;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid #d1d9e6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Top Section: Company Info & Logo -->
+        <div class="row brand-section">
+            <div class="col company-details">
+                <!-- Fallback to business name if no specific header is desired -->
+                <h2>{{ receipt.business_name or 'Business Name' }}</h2>
+                {% if receipt.business_address %}
+                <p style="white-space: pre-line">{{ receipt.business_address }}</p>
+                {% endif %}
+                {% if receipt.business_phone %}
+                <p>Phone: {{ receipt.business_phone }}</p>
+                {% endif %}
+                {% if receipt.business_email %}
+                <p>Email: {{ receipt.business_email }}</p>
+                {% endif %}
+            </div>
+
+            <div class="col text-right">
+                {% if receipt.logo_url %}
+                <img src="{{ receipt.logo_url }}" alt="Logo" class="logo-box">
+                {% else %}
+                <!-- Placeholder if no logo, keeps layout consistent -->
+                <div style="height: 60px;"></div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Title & Document Meta -->
+        <div class="row">
+            <div class="col bill-to">
+                {% if receipt.customer_name %}
+                <h3>Billed To</h3>
+                <div style="font-size: 15px; font-weight: bold; margin-bottom: 4px;">
+                    {{ receipt.customer_name }}
+                </div>
+                {% if receipt.customer_address %}
+                <div style="color: #555; margin-bottom: 4px; white-space: pre-line;">{{ receipt.customer_address }}
+                </div>
+                {% endif %}
+                {% if receipt.customer_email %}
+                <div style="color: #555;">{{ receipt.customer_email }}</div>
+                {% endif %}
+                {% if receipt.customer_phone %}
+                <div style="color: #555;">{{ receipt.customer_phone }}</div>
+                {% endif %}
+                {% endif %}
+            </div>
+
+            <div class="col">
+                <div class="doc-title">RECEIPT</div>
+                <table class="meta-table">
+                    <tr>
+                        <td class="meta-label">Receipt #</td>
+                        <td>{{ receipt.receipt_number }}</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Receipt Date</td>
+                        <td>{{ receipt.date }}</td>
+                    </tr>
+                    {% if receipt.payment_method %}
+                    <tr>
+                        <td class="meta-label">Payment Method</td>
+                        <td><span class="payment-badge">{{ receipt.payment_method }}</span></td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width: 10%;">QTY</th>
+                    <th style="width: 50%;">Description</th>
+                    <th style="width: 20%; text-align: right;">Unit Price</th>
+                    <th style="width: 20%; text-align: right;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- SCENARIO A: We have Line Items -->
+                {% if receipt.line_items and receipt.line_items|length > 0 %}
+                {% for item in receipt.line_items %}
+                <tr>
+                    <td style="text-align: center;">{{ item.quantity }}</td>
+                    <td>
+                        <strong>{{ item.name or item.description }}</strong>
+                        {% if item.name and item.description %}
+                        <br><span style="font-size: 12px; color: #777;">{{ item.description }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="text-align: right;">
+                        {{ receipt.currency_symbol }} {{ "%.2f"|format(item.unit_price|float) }}
+                    </td>
+                    <td style="text-align: right;">
+                        <!-- Handle formatting safely -->
+                        {{ receipt.currency_symbol }} {{ "%.2f"|format(item.amount|float) }}
+                    </td>
+                </tr>
+                {% endfor %}
+
+                <!-- SCENARIO B: No Line Items, fall back to main description -->
+                {% else %}
+                <tr>
+                    <td style="text-align: center;">1</td>
+                    <td>
+                        <strong>{{ receipt.description or 'Payment Received' }}</strong>
+                        {% if receipt.notes %}
+                        <br><span style="font-size: 12px; color: #777;">{{ receipt.notes }}</span>
+                        {% endif %}
+                    </td>
+                    <td style="text-align: right;">
+                        {{ receipt.currency_symbol }} {{ "%.2f"|format(receipt.amount|float) }}
+                    </td>
+                    <td style="text-align: right;">
+                        {{ receipt.currency_symbol }} {{ "%.2f"|format(receipt.amount|float) }}
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <!-- Totals Section -->
+        <div class="totals-section">
+            <table class="totals-table">
+                <!-- Optional Subtotal (Only show if calculated or different from total) -->
+                {% if receipt.subtotal_amount and receipt.subtotal_amount != receipt.amount %}
+                <tr>
+                    <td class="label">Subtotal</td>
+                    <td>{{ receipt.currency_symbol }} {{ "%.2f"|format(receipt.subtotal_amount|float) }}</td>
+                </tr>
+                {% endif %}
+
+                <!-- Optional Tax (Only show if tax > 0) -->
+                {% if receipt.tax_amount and receipt.tax_amount > 0 %}
+                <tr>
+                    <td class="label">Tax {% if receipt.tax_rate %}({{ receipt.tax_rate * 100 }}%){% endif %}</td>
+                    <td>{{ receipt.currency_symbol }} {{ "%.2f"|format(receipt.tax_amount|float) }}</td>
+                </tr>
+                {% endif %}
+
+                <!-- Optional Discount -->
+                {% if receipt.discount_amount and receipt.discount_amount > 0 %}
+                <tr>
+                    <td class="label" style="color: #dc3545;">Discount</td>
+                    <td style="color: #dc3545;">-{{ receipt.currency_symbol }} {{
+                        "%.2f"|format(receipt.discount_amount|float) }}</td>
+                </tr>
+                {% endif %}
+
+                <!-- Grand Total -->
+                <tr class="grand-total-row">
+                    <td class="label">Total Paid ({{ receipt.currency_code or 'USD' }})</td>
+                    <td>{{ receipt.currency_symbol }} {{ "%.2f"|format(receipt.amount|float) }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Footer / Notes -->
+        <div class="footer">
+            {% if receipt.notes %}
+            <div class="notes-section">
+                <h4>Notes</h4>
+                <p class="notes-text">{{ receipt.notes }}</p>
+            </div>
+            {% endif %}
+
+            <div class="notes-text">
+                Thank you for your business! Please retain this receipt for your records.
+            </div>
+
+            <div class="contact-info">
+                For questions, contact us at {{ receipt.business_email or receipt.business_phone or 'support' }}
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

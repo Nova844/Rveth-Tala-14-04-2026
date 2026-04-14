@@ -1,0 +1,519 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Business Management API",
+    "version": "2.0.0",
+    "description": "Business creation, updates, and invoice/receipt numbering",
+    "contact": {
+      "name": "RVETH Support",
+      "email": "ops@rveth.in"
+    }
+  },
+  "tags": [
+    {
+      "name": "Businesses",
+      "description": "Business management operations."
+    }
+  ],
+  "paths": {
+    "/businesses": {
+      "post": {
+        "summary": "Create a new business",
+        "description": "Creates a new business for a user and completes their onboarding. The user must already exist and have their name set.",
+        "operationId": "createBusiness",
+        "tags": [
+          "Businesses"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "owner_id",
+                  "business_name"
+                ],
+                "properties": {
+                  "owner_id": {
+                    "type": "string",
+                    "description": "The database identifier of the business owner."
+                  },
+                  "business_name": {
+                    "type": "string",
+                    "description": "Name of the business"
+                  },
+                  "business_phone": {
+                    "type": "string",
+                    "description": "Contact phone number for the business (optional)."
+                  },
+                  "business_email": {
+                    "type": "string",
+                    "description": "Contact email for the business (optional)."
+                  },
+                  "category_code": {
+                    "type": "string",
+                    "description": "Category of business e.g retail, wholesale, transport etc (Generate this from the business description)."
+                  },
+                  "primary_currency": {
+                    "type": "string",
+                    "default": "NGN",
+                    "description": "Primary currency for the business (default: NGN)"
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Physical location or city of the business (optional)."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateBusinessResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found."
+          }
+        }
+      }
+    },
+    "/businesses/update": {
+      "patch": {
+        "summary": "Update business details",
+        "description": "Updates business name, phone, email category, primary_currency, location. At least one field must be provided.",
+        "operationId": "updateBusiness",
+        "tags": [
+          "Businesses"
+        ],
+        "parameters": [
+          {
+            "name": "business_id",
+            "in": "query",
+            "required": true,
+            "description": "The business ID to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "business_name": {
+                    "type": "string",
+                    "description": "Updated business name"
+                  },
+                  "business_phone": {
+                    "type": "string",
+                    "description": "Updated business contact phone number"
+                  },
+                  "business_email": {
+                    "type": "string",
+                    "description": "Updated business contact email"
+                  },
+                  "category_code": {
+                    "type": "string",
+                    "description": "Updated category code"
+                  },
+                  "primary_currency": {
+                    "type": "string",
+                    "description": "Updated primary currency code"
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Updated business location (city/state)."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateBusinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/businesses/upload-logo": {
+      "post": {
+        "summary": "Upload/Update business logo from a media URL",
+        "description": "Downloads, validates, optimizes, and sets an image from a media URL as the business logo. This operation handles confirmation if a logo already exists.",
+        "operationId": "uploadLogo",
+        "x-requireConfirmation": "DISABLED",
+        "tags": [
+          "Businesses"
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "query",
+            "required": true,
+            "description": "The user's ID (from context)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "media_url"
+                ],
+                "properties": {
+                  "media_url": {
+                    "type": "string",
+                    "description": "The publicly accessible URL of the image file (e.g., Twilio media URL)."
+                  },
+                  "business_id": {
+                    "type": "string",
+                    "description": "The specific business ID (optional, required if user has multiple businesses)."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Logo upload status (success, needs_confirmation, or failed).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadLogoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/businesses/next-document-number": {
+      "get": {
+        "summary": "Get next document number",
+        "description": "Gets the next sequential document number (invoice or receipt) for the user's business. Automatically detects which business if user has only one. If multiple businesses, returns list to choose from.",
+        "operationId": "getNextDocumentNumber",
+        "tags": [
+          "Businesses"
+        ],
+        "parameters": [
+          {
+            "name": "document_type",
+            "in": "query",
+            "required": true,
+            "description": "Type of document: 'invoice' or 'receipt'",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "invoice",
+                "receipt"
+              ]
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "query",
+            "required": true,
+            "description": "The user's ID (from context)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "business_id",
+            "in": "query",
+            "required": false,
+            "description": "Specific business ID (only needed if user has multiple businesses)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Next document number retrieved or businesses list returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "document_number": {
+                      "type": "string",
+                      "description": "Next invoice or receipt number"
+                    },
+                    "document_type": {
+                      "type": "string",
+                      "description": "invoice or receipt"
+                    },
+                    "business_id": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "businesses": {
+                      "type": "array",
+                      "description": "List of businesses if user has multiple",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "business_id": {
+                            "type": "string"
+                          },
+                          "business_name": {
+                            "type": "string"
+                          },
+                          "business_code": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/businesses/set-invoice-start": {
+      "post": {
+        "summary": "Set starting invoice number",
+        "description": "Sets the starting invoice number for a business. Use during onboarding if they have existing invoices.",
+        "operationId": "setInvoiceStartNumber",
+        "x-requireConfirmation": "DISABLED",
+        "tags": [
+          "Businesses"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "business_id",
+                  "start_from"
+                ],
+                "properties": {
+                  "business_id": {
+                    "type": "string"
+                  },
+                  "start_from": {
+                    "type": "integer",
+                    "description": "Number to start from (e.g., if last invoice was 42, use 43)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Invoice start number set successfully"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateBusinessResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Success message to show the user"
+          },
+          "business_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The business's unique ID"
+          },
+          "business_code": {
+            "type": "string",
+            "description": "4-character business code for quick reference"
+          },
+          "business_name": {
+            "type": "string",
+            "description": "Name of the created business"
+          },
+          "status": {
+            "type": "string",
+            "description": "Onboarding status (should be 'onboarding_complete')"
+          }
+        }
+      },
+      "UpdateBusinessResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Success message to show the user"
+          },
+          "business_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The business's unique ID"
+          },
+          "business_name": {
+            "type": "string",
+            "description": "Updated business name"
+          },
+          "category": {
+            "type": "string",
+            "description": "Updated business category"
+          },
+          "primary_currency": {
+            "type": "string",
+            "description": "Updated primary currency"
+          },
+          "location": {
+            "type": "string",
+            "description": "Updated business location"
+          },
+          "logo_url": {
+            "type": "string",
+            "description": "Updated logo URL"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of the operation"
+          }
+        }
+      },
+      "UploadLogoResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Status: 'success', 'needs_confirmation', or 'failed'"
+          },
+          "message": {
+            "type": "string",
+            "description": "Success or error message to show the user"
+          },
+          "logo_url": {
+            "type": "string",
+            "description": "Presigned URL of the uploaded logo (if success)"
+          },
+          "existing_logo_url": {
+            "type": "string",
+            "description": "URL of existing logo (if needs_confirmation)"
+          },
+          "business_id": {
+            "type": "string",
+            "description": "Business ID that the logo was uploaded for"
+          },
+          "business_name": {
+            "type": "string",
+            "description": "Business name"
+          },
+          "optimization_details": {
+            "type": "object",
+            "description": "Details about the image optimization (if success)",
+            "properties": {
+              "original_size_kb": {
+                "type": "number"
+              },
+              "optimized_size_kb": {
+                "type": "number"
+              },
+              "dimensions": {
+                "type": "string",
+                "description": "Final dimensions (e.g., '300x100')"
+              }
+            }
+          },
+          "error": {
+            "type": "string",
+            "description": "Error message (if failed)"
+          }
+        }
+      },
+      "BusinessCategory": {
+        "type": "object",
+        "properties": {
+          "category_name": {
+            "type": "string",
+            "description": "Display name of the category"
+          },
+          "category_code": {
+            "type": "string",
+            "description": "Code to use when creating a business"
+          }
+        }
+      },
+      "BusinessCategoriesResponse": {
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessCategory"
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "Helper message for the user"
+          }
+        }
+      },
+      "Business": {
+        "type": "object",
+        "properties": {
+          "business_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Business unique ID"
+          },
+          "business_name": {
+            "type": "string",
+            "description": "Business name"
+          },
+          "business_code": {
+            "type": "string",
+            "description": "4-character business code"
+          },
+          "category": {
+            "type": "string",
+            "description": "Business category name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the business was created"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,403 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Product Management API",
+        "version": "1.0.0",
+        "description": "Product creation, updates, deletion and listing",
+        "contact": {
+            "name": "RVETH Support",
+            "email": "ops@rveth.in"
+        }
+    },
+    "tags": [
+        {
+            "name": "Products",
+            "description": "Product management operations."
+        }
+    ],
+    "paths": {
+        "/products": {
+            "get": {
+                "summary": "List products for a business",
+                "description": "Returns a list of products associated with a business. Useful for inventory checks.",
+                "operationId": "getProducts",
+                "tags": [
+                    "Products"
+                ],
+                "parameters": [
+                    {
+                        "name": "business_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "The business ID to fetch products for.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "search_query",
+                        "in": "query",
+                        "required": false,
+                        "description": "Search products by name (partial match)",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "required": false,
+                        "description": "Filter products by category",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of products",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetProductsResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Business not found."
+                    }
+                }
+            }
+        },
+        "/products/create": {
+            "post": {
+                "summary": "Create a new product",
+                "description": "Creates a new product for a business. The product name must be unique within the business.",
+                "operationId": "createProduct",
+                "tags": [
+                    "Products"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "business_id",
+                                    "name",
+                                    "unit_price"
+                                ],
+                                "properties": {
+                                    "business_id": {
+                                        "type": "string",
+                                        "description": "The database identifier of the business."
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "description": "Name of the product."
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "description": "Description of the product (optional)."
+                                    },
+                                    "unit_price": {
+                                        "type": "number",
+                                        "description": "Price per unit."
+                                    },
+                                    "stock": {
+                                        "type": "integer",
+                                        "description": "Initial stock count (default 0)."
+                                    },
+                                    "unit_cost": {
+                                        "type": "number",
+                                        "description": "Cost per unit (what you paid for it). Optional."
+                                    },
+                                    "category": {
+                                        "type": "string",
+                                        "description": "Product category (e.g., 'Footwear', 'Electronics'). Optional."
+                                    },
+                                    "tags": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "description": "Product tags (e.g., ['seasonal', 'bestseller']). Optional."
+                                    },
+                                    "low_stock_threshold": {
+                                        "type": "integer",
+                                        "description": "Alert when stock falls below this number (default 3)."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Product created successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/products/batch-create": {
+            "post": {
+                "summary": "Create multiple products",
+                "description": "Creates multiple products at once. Efficient for bulk addition.",
+                "operationId": "batchCreateProducts",
+                "tags": [
+                    "Products"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "business_id",
+                                    "products"
+                                ],
+                                "properties": {
+                                    "business_id": {
+                                        "type": "string",
+                                        "description": "The database identifier of the business."
+                                    },
+                                    "products": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "required": [
+                                                "name",
+                                                "unit_price"
+                                            ],
+                                            "properties": {
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "unit_price": {
+                                                    "type": "number"
+                                                },
+                                                "description": {
+                                                    "type": "string"
+                                                },
+                                                "stock": {
+                                                    "type": "integer"
+                                                },
+                                                "unit_cost": {
+                                                    "type": "number"
+                                                },
+                                                "category": {
+                                                    "type": "string"
+                                                },
+                                                "tags": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "low_stock_threshold": {
+                                                    "type": "integer"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Products created successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "created_count": {
+                                            "type": "integer"
+                                        },
+                                        "products": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ProductResponse"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/products/update": {
+            "patch": {
+                "summary": "Update product details",
+                "description": "Updates product details like price, stock, name, description. At least one field must be provided.",
+                "operationId": "updateProduct",
+                "tags": [
+                    "Products"
+                ],
+                "parameters": [
+                    {
+                        "name": "product_id",
+                        "in": "query",
+                        "required": true,
+                        "description": "The product ID to update",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "description": "Updated product name"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "description": "Updated description"
+                                    },
+                                    "unit_price": {
+                                        "type": "number",
+                                        "description": "Updated price"
+                                    },
+                                    "stock": {
+                                        "type": "integer",
+                                        "description": "Updated stock count"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Product updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProductResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ProductResponse": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "Success message"
+                    },
+                    "product_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "product_code": {
+                        "type": "string",
+                        "description": "Short code for the product"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "unit_price": {
+                        "type": "number"
+                    },
+                    "stock": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Product": {
+                "type": "object",
+                "properties": {
+                    "product_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "product_code": {
+                        "type": "string",
+                        "description": "Short code for the product"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "unit_price": {
+                        "type": "number"
+                    },
+                    "unit_cost": {
+                        "type": "number",
+                        "description": "Cost of goods sold"
+                    },
+                    "stock": {
+                        "type": "integer"
+                    },
+                    "category": {
+                        "type": "string"
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "low_stock_threshold": {
+                        "type": "integer"
+                    },
+                    "is_low_stock": {
+                        "type": "boolean",
+                        "description": "True if stock < low_stock_threshold"
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "GetProductsResponse": {
+                "type": "object",
+                "properties": {
+                    "products": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Product"
+                        }
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,320 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Transaction Management API",
+    "version": "2.0.0",
+    "description": "Manual transaction recording and querying",
+    "contact": {
+      "name": "RVETH Support",
+      "email": "ops@rveth.in"
+    }
+  },
+  "tags": [
+    {
+      "name": "Transactions",
+      "description": "Manual transaction recording (expenses and income)."
+    }
+  ],
+  "paths": {
+    "/transactions": {
+      "get": {
+        "summary": "Get transactions",
+        "description": "Query transactions with optional filters. Use when user asks to see expenses, income, or transaction history.",
+        "operationId": "getTransactions",
+        "tags": [
+          "Transactions"
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "query",
+            "required": true,
+            "description": "User ID from context",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "business_id",
+            "in": "query",
+            "required": false,
+            "description": "Business ID (optional if user has one business)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transaction_type",
+            "in": "query",
+            "required": false,
+            "description": "Filter by type: 'expense', 'income', or 'all' (default: all)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "expense",
+                "income",
+                "all"
+              ]
+            }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "required": false,
+            "description": "Start date for filtering (YYYY-MM-DD)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "required": false,
+            "description": "End date for filtering (YYYY-MM-DD)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of transactions to return (default: 20)",
+            "schema": {
+              "type": "integer",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of transactions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetTransactionsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transactions/record": {
+      "post": {
+        "summary": "Record a manual transaction",
+        "description": "Records an expense or income transaction not tied to an invoice or receipt. Use this when user mentions paying for something (expense) or receiving money (income) without generating a document.",
+        "operationId": "recordTransaction",
+        "tags": [
+          "Transactions"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "user_id",
+                  "transaction_date",
+                  "description",
+                  "amount",
+                  "classification_name",
+                  "transaction_type"
+                ],
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "User ID from context"
+                  },
+                  "business_id": {
+                    "type": "string",
+                    "description": "Business ID (optional if user has only one business)"
+                  },
+                  "transaction_date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Transaction date (YYYY-MM-DD, use DATE from context)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Description of the transaction"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "Transaction amount (always positive)"
+                  },
+                  "classification_name": {
+                    "type": "string",
+                    "description": "Category name (e.g., 'Rent', 'Utilities', 'Sales', 'Services')"
+                  },
+                  "transaction_type": {
+                    "type": "string",
+                    "enum": [
+                      "expense",
+                      "income"
+                    ],
+                    "description": "Type of transaction: 'expense' for money spent, 'income' for money received"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "description": "Additional notes (optional)"
+                  },
+                  "product_name": {
+                    "type": "string",
+                    "description": "Name of the product associated with this transaction (optional). If provided, links or creates a product."
+                  },
+                  "product_price": {
+                    "type": "number",
+                    "description": "Unit price of the product (optional). Agent MUST calculate this if quantity is known (Amount / Quantity)."
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "Quantity of items sold/bought (default: 1). Used for stock deduction.",
+                    "default": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Transaction recorded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordTransactionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (e.g., negative amount, invalid type)"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "RecordTransactionResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Success message to show the user"
+          },
+          "transaction_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The transaction's unique ID"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Transaction amount"
+          },
+          "classification": {
+            "type": "string",
+            "description": "Category name used"
+          },
+          "type": {
+            "type": "string",
+            "description": "Transaction type (expense or income)"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of the operation"
+          },
+          "product_id": {
+            "type": "string",
+            "description": "Linked product ID (optional)"
+          },
+          "product_code": {
+            "type": "string",
+            "description": "Linked product code (optional)"
+          }
+        }
+      },
+      "TransactionItem": {
+        "type": "object",
+        "properties": {
+          "transaction_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "description": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "category": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "expense or income"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "number"
+                },
+                "amount": {
+                  "type": "number"
+                }
+              }
+            },
+            "description": "List of products involved in this transaction (from manual entry or invoice/receipt items)"
+          }
+        }
+      },
+      "GetTransactionsResponse": {
+        "type": "object",
+        "properties": {
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionItem"
+            }
+          },
+          "total_count": {
+            "type": "integer",
+            "description": "Total number of transactions"
+          },
+          "total_expenses": {
+            "type": "number",
+            "description": "Sum of all expense transactions"
+          },
+          "total_income": {
+            "type": "number",
+            "description": "Sum of all income transactions"
+          },
+          "message": {
+            "type": "string",
+            "description": "Summary message for the user"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

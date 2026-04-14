@@ -1,0 +1,5 @@
+boto3
+sqlalchemy
+psycopg2-binary
+Pillow==10.0.0
+requests==2.31.0

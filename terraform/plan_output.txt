@@ -1,0 +1,951 @@
+Acquiring state lock. This may take a few moments...
+[0m[1mmodule.database.random_password.db_password: Refreshing state... [id=none][0m
+[0m[1mdata.local_file.user_management_api_schema: Reading...[0m[0m
+[0m[1mdata.local_file.business_management_api_schema: Reading...[0m[0m
+[0m[1mdata.local_file.transaction_management_api_schema: Reading...[0m[0m
+[0m[1mdata.local_file.documents_api_schema: Reading...[0m[0m
+[0m[1mdata.local_file.transaction_management_api_schema: Read complete after 0s [id=06cecaedc260593115f5fac8358b5eb09f1f9ee2][0m
+[0m[1mmodule.action_group_handler.data.archive_file.action_group_handler: Reading...[0m[0m
+[0m[1mdata.local_file.documents_api_schema: Read complete after 0s [id=08e47f1d89939ffea34deac4a3f5ab6f9cc478c7][0m
+[0m[1mdata.local_file.user_management_api_schema: Read complete after 0s [id=51ab5c533d5b59626a37ced1c1c54eef13df5131][0m
+[0m[1mdata.archive_file.common_layer_zip: Reading...[0m[0m
+[0m[1mdata.local_file.business_management_api_schema: Read complete after 0s [id=a621459bc189f94c53550530be00a9dcc170911c][0m
+[0m[1mmodule.action_group_handler.data.archive_file.action_group_handler: Read complete after 0s [id=8dba363d39294f51029ef096f401561bde849e93][0m
+[0m[1mdata.archive_file.common_layer_zip: Read complete after 2s [id=278010390c573b4ba8f67932f1bad51bcb6e43c3][0m
+[0m[1mdata.aws_iam_policy_document.twilio_lambda_trust: Reading...[0m[0m
+[0m[1mdata.aws_caller_identity.current: Reading...[0m[0m
+[0m[1mmodule.bastion[0].data.aws_ami.amazon_linux_2023: Reading...[0m[0m
+[0m[1mmodule.database.aws_secretsmanager_secret.db_credentials: Refreshing state... [id=arn:aws:secretsmanager:eu-west-1:203010226071:secret:dev-tala-financial-database-credentials-AmOzbq][0m
+[0m[1mmodule.bastion[0].aws_iam_role.ssm_role: Refreshing state... [id=dev-tala-financial-bastion-ssm-role][0m
+[0m[1mmodule.api_gateway.aws_apigatewayv2_api.main: Refreshing state... [id=bv38r8odyj][0m
+[0m[1mdata.aws_iam_policy_document.lambda_action_group_trust: Reading...[0m[0m
+[0m[1mmodule.invoice_service.aws_ecr_repository.invoice_service: Refreshing state... [id=dev-tala-invoice][0m
+[0m[1mmodule.database.aws_dynamodb_table.preferences: Refreshing state... [id=dev-tala-financial-user-preferences][0m
+[0m[1mmodule.database.aws_dynamodb_table.sessions: Refreshing state... [id=dev-tala-financial-user-sessions][0m
+[0m[1mdata.aws_iam_policy_document.lambda_action_group_trust: Read complete after 0s [id=1394905580][0m
+[0m[1mdata.aws_iam_policy_document.twilio_lambda_trust: Read complete after 0s [id=1394905580][0m
+[0m[1mmodule.database.aws_iam_role.proxy_role: Refreshing state... [id=dev-tala-financial-rds-proxy-role][0m
+[0m[1mdata.aws_iam_policy_document.document_processing_permissions: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.document_processing_permissions: Read complete after 0s [id=1647431487][0m
+[0m[1maws_lambda_layer_version.common_layer: Refreshing state... [id=arn:aws:lambda:eu-west-1:203010226071:layer:dev-tala-financial-common-layer:27][0m
+[0m[1mdata.aws_caller_identity.current: Read complete after 0s [id=203010226071][0m
+[0m[1mmodule.documents_bucket.aws_s3_bucket.documents: Refreshing state... [id=dev-tala-financial-documents][0m
+[0m[1mmodule.networking.aws_vpc.main[0]: Refreshing state... [id=vpc-0ae4f9566ebd34b39][0m
+[0m[1mmodule.invoice_service.aws_iam_role.apprunner_service_role: Refreshing state... [id=dev-tala-financial-apprunner-service-role][0m
+[0m[1mmodule.bastion[0].data.aws_ami.amazon_linux_2023: Read complete after 7s [id=ami-0839ad45753183e8b][0m
+[0m[1mdata.aws_region.current: Reading...[0m[0m
+[0m[1mdata.aws_region.current: Read complete after 0s [id=eu-west-1][0m
+[0m[1mmodule.invoice_service.aws_apprunner_auto_scaling_configuration_version.invoice_service: Refreshing state... [id=arn:aws:apprunner:eu-west-1:203010226071:autoscalingconfiguration/dev-tala-invoice-scale/1/912a2c72497b4707bb3928556978a100][0m
+[0m[1mdata.aws_iam_policy_document.api_gateway_cloudwatch_trust: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.api_gateway_cloudwatch_trust: Read complete after 0s [id=1160656620][0m
+[0m[1mmodule.networking.data.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.bedrock_agent_permissions: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.bedrock_agent_trust: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.bedrock_agent_permissions: Read complete after 0s [id=1096012479][0m
+[0m[1mdata.aws_iam_policy_document.bedrock_agent_trust: Read complete after 0s [id=901306423][0m
+[0m[1mmodule.bastion[0].aws_iam_instance_profile.ssm_profile: Refreshing state... [id=dev-tala-financial-bastion-ssm-profile][0m
+[0m[1mmodule.bastion[0].aws_iam_role_policy_attachment.ssm_managed_policy: Refreshing state... [id=dev-tala-financial-bastion-ssm-role-20250905113759250200000001][0m
+[0m[1mmodule.networking.data.aws_availability_zones.available: Read complete after 0s [id=eu-west-1][0m
+[0m[1mmodule.invoice_service.aws_iam_role_policy_attachment.apprunner_ecr_access: Refreshing state... [id=dev-tala-financial-apprunner-service-role-20251011132304761800000001][0m
+[0m[1mmodule.action_group_handler.aws_iam_role.lambda_exec_role: Refreshing state... [id=dev-tala-financial-lambda-exec-role][0m
+[0m[1mdata.aws_iam_policy_document.twilio_lambda_permissions: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.twilio_lambda_permissions: Read complete after 0s [id=2669413727][0m
+[0m[1mmodule.database.aws_iam_role_policy.proxy_policy: Refreshing state... [id=dev-tala-financial-rds-proxy-role:dev-tala-financial-rds-proxy-policy][0m
+[0m[1mmodule.networking.aws_subnet.database[1]: Refreshing state... [id=subnet-04855358c2d94cea9][0m
+[0m[1mmodule.networking.aws_subnet.database[0]: Refreshing state... [id=subnet-019dc9a521a361f3b][0m
+[0m[1mmodule.networking.aws_security_group.lambda: Refreshing state... [id=sg-082c94d39ef06d250][0m
+[0m[1mmodule.networking.aws_subnet.public[0]: Refreshing state... [id=subnet-0504cd52ef2cd04eb][0m
+[0m[1mmodule.networking.aws_subnet.public[1]: Refreshing state... [id=subnet-0b5da8d2b6b913e41][0m
+[0m[1mmodule.networking.aws_subnet.lambda[0]: Refreshing state... [id=subnet-053d31ca59042c895][0m
+[0m[1mmodule.networking.aws_subnet.lambda[1]: Refreshing state... [id=subnet-0a15f6fdd65bc00e9][0m
+[0m[1mmodule.networking.aws_internet_gateway.main[0]: Refreshing state... [id=igw-0c4588084e4b06c2e][0m
+[0m[1mmodule.action_group_handler.aws_iam_role_policy_attachment.vpc_access: Refreshing state... [id=dev-tala-financial-lambda-exec-role-20250905111126791500000002][0m
+[0m[1mmodule.networking.aws_db_subnet_group.main[0]: Refreshing state... [id=dev-tala-financial-db-subnet-group][0m
+[0m[1mmodule.networking.aws_security_group.database: Refreshing state... [id=sg-0015332e0fce028ac][0m
+[0m[1mmodule.documents_bucket.aws_s3_bucket_versioning.documents: Refreshing state... [id=dev-tala-financial-documents][0m
+[0m[1mmodule.documents_bucket.aws_s3_bucket_public_access_block.documents: Refreshing state... [id=dev-tala-financial-documents][0m
+[0m[1mmodule.networking.aws_eip.nat[0]: Refreshing state... [id=eipalloc-0436c3021f60eca70][0m
+[0m[1mmodule.networking.aws_route_table.public[0]: Refreshing state... [id=rtb-03dfca67f1f220b0f][0m
+[0m[1mdata.aws_iam_policy_document.lambda_action_group_permissions: Reading...[0m[0m
+[0m[1mdata.aws_iam_policy_document.lambda_action_group_permissions: Read complete after 0s [id=2333614984][0m
+[0m[1mmodule.bastion[0].aws_instance.bastion: Refreshing state... [id=i-086b3727395b10865][0m
+[0m[1mmodule.database.aws_db_proxy.main: Refreshing state... [id=dev-tala-financial-proxy][0m
+[0m[1mmodule.networking.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-02285d516e45664ce][0m
+[0m[1mmodule.networking.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-074a06314029642a0][0m
+[0m[1mmodule.action_group_handler.aws_iam_policy.lambda_permissions_policy: Refreshing state... [id=arn:aws:iam::203010226071:policy/dev-tala-financial-lambda-permissions-policy][0m
+[0m[1mmodule.networking.aws_nat_gateway.main[0]: Refreshing state... [id=nat-0116e8771cc8a50f0][0m
+[0m[1mmodule.api_gateway.aws_cloudwatch_log_group.api_logs[0]: Refreshing state... [id=/aws/apigateway/dev-tala-financial-api][0m
+[0m[1mmodule.networking.aws_route_table.private[0]: Refreshing state... [id=rtb-0a48bedaf715b7a4d][0m
+[0m[1mmodule.action_group_handler.aws_iam_role_policy_attachment.lambda_permissions: Refreshing state... [id=dev-tala-financial-lambda-exec-role-20250905111126791400000001][0m
+[0m[1mmodule.networking.aws_route_table_association.lambda[0]: Refreshing state... [id=rtbassoc-00a6f07d6699acf4b][0m
+[0m[1mmodule.networking.aws_route_table_association.lambda[1]: Refreshing state... [id=rtbassoc-048b590568a98d1d8][0m
+[0m[1mmodule.networking.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-06f5ed9238ab5a7af][0m
+[0m[1mmodule.networking.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-01d2e1cbf57a3da6f][0m
+[0m[1mmodule.invoice_service.aws_apprunner_service.invoice_service: Refreshing state... [id=arn:aws:apprunner:eu-west-1:203010226071:service/dev-tala-invoice-svc/63bb0760d15e42dfbc3fa6817cfc6704][0m
+[0m[1mmodule.database.aws_db_instance.main: Refreshing state... [id=db-2G6RNP7TT2YNHLPZ5GL5FBDNLE][0m
+[0m[1mmodule.action_group_handler.aws_lambda_function.action_group_handler: Refreshing state... [id=dev-tala-financial-action-group-handler][0m
+[0m[1mmodule.database.aws_secretsmanager_secret_version.db_credentials: Refreshing state... [id=arn:aws:secretsmanager:eu-west-1:203010226071:secret:dev-tala-financial-database-credentials-AmOzbq|terraform-20250905110624741700000002][0m
+[0m[1mmodule.invoice_proxy.aws_iam_role.lambda_exec_role: Refreshing state... [id=dev-tala-financial-invoice-proxy-role][0m
+[0m[1mmodule.bedrock_agent.aws_iam_policy.agent_permissions_policy: Refreshing state... [id=arn:aws:iam::203010226071:policy/dev-tala-financial-bedrock-agent-policy][0m
+[0m[1mmodule.bedrock_agent.aws_iam_role.agent_exec_role: Refreshing state... [id=dev-tala-financial-bedrock-agent-role][0m
+[0m[1mmodule.api_gateway.aws_apigatewayv2_stage.main: Refreshing state... [id=v1][0m
+[0m[1mmodule.bedrock_agent.aws_iam_role_policy_attachment.agent_permissions: Refreshing state... [id=dev-tala-financial-bedrock-agent-role-20251022103743841500000001][0m
+[0m[1mmodule.invoice_proxy.aws_iam_role_policy.lambda_permissions: Refreshing state... [id=dev-tala-financial-invoice-proxy-role:dev-tala-financial-invoice-proxy-policy][0m
+[0m[1mmodule.invoice_proxy.aws_iam_role_policy_attachment.vpc_access: Refreshing state... [id=dev-tala-financial-invoice-proxy-role-20251022103743945000000002][0m
+[0m[1mmodule.invoice_proxy.aws_lambda_function.invoice_proxy: Refreshing state... [id=dev-tala-financial-invoice-proxy][0m
+[0m[1mmodule.bedrock_agent.aws_bedrockagent_agent.main: Refreshing state... [id=NVX2ID0W1Z][0m
+[0m[1mmodule.bedrock_agent.aws_iam_policy.lambda_invoke_policy: Refreshing state... [id=arn:aws:iam::203010226071:policy/dev-tala-financial-agent-lambda-invoke-policy][0m
+[0m[1mmodule.bedrock_agent.aws_iam_role_policy_attachment.lambda_invoke: Refreshing state... [id=dev-tala-financial-bedrock-agent-role-20251022103821066300000004][0m
+[0m[1mmodule.bedrock_agent.aws_lambda_permission.bedrock_invoke_document_tools: Refreshing state... [id=AllowBedrockAgentInvokeDocumentTools][0m
+[0m[1mmodule.bedrock_agent.aws_bedrockagent_agent_action_group.user_input: Refreshing state... [id=2XTGAZFRON,NVX2ID0W1Z,DRAFT][0m
+[0m[1mmodule.bedrock_agent.aws_lambda_permission.bedrock_invoke_action_group_handler: Refreshing state... [id=AllowBedrockAgentInvokeActionGroupHandler][0m
+[0m[1mmodule.bedrock_agent.aws_bedrockagent_agent_action_group.transaction_management: Refreshing state... [id=0C9ZNHQSB8,NVX2ID0W1Z,DRAFT][0m
+[0m[1mmodule.bedrock_agent.aws_bedrockagent_agent_action_group.business_management: Refreshing state... [id=KXGI2OOHQV,NVX2ID0W1Z,DRAFT][0m
+[0m[1mmodule.bedrock_agent.aws_bedrockagent_agent_action_group.document_tools: Refreshing state... [id=CHGQOB97PN,NVX2ID0W1Z,DRAFT][0m
+[0m[1mmodule.bedrock_agent.aws_bedrockagent_agent_action_group.user_management: Refreshing state... [id=NNHVGZLSBP,NVX2ID0W1Z,DRAFT][0m
+[0m[1mmodule.bedrock_agent.null_resource.prepare_agent: Refreshing state... [id=8633862010630161279][0m
+[0m[1mmodule.bedrock_agent.aws_bedrockagent_agent_alias.main: Refreshing state... [id=C8BPREPYMG,NVX2ID0W1Z][0m
+[0m[1mmodule.twilio_handler.aws_iam_policy.twilio_handler_policy: Refreshing state... [id=arn:aws:iam::203010226071:policy/dev-tala-financial-twilio-handler-policy][0m
+[0m[1mmodule.twilio_handler.aws_iam_role.twilio_handler_role: Refreshing state... [id=dev-tala-financial-twilio-handler-role][0m
+[0m[1mmodule.twilio_handler.aws_iam_role_policy_attachment.vpc_access: Refreshing state... [id=dev-tala-financial-twilio-handler-role-20251022154004142300000003][0m
+[0m[1mmodule.twilio_handler.aws_iam_role_policy_attachment.twilio_handler: Refreshing state... [id=dev-tala-financial-twilio-handler-role-20251022154004136400000002][0m
+[0m[1mmodule.twilio_handler.aws_lambda_function.twilio_webhook_handler: Refreshing state... [id=dev-tala-financial-twilio-webhook-handler][0m
+[0m[1mmodule.twilio_handler.aws_apigatewayv2_integration.twilio_webhook: Refreshing state... [id=yaz4xno][0m
+[0m[1mmodule.twilio_handler.aws_lambda_permission.api_gateway_invoke_twilio: Refreshing state... [id=AllowAPIGatewayInvoke][0m
+[0m[1mmodule.twilio_handler.aws_apigatewayv2_route.twilio_webhook: Refreshing state... [id=8kgyyn8][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+  [33m~[0m update in-place[0m
+[31m-[0m/[32m+[0m destroy and then create replacement[0m
+ [36m<=[0m read (data resources)[0m
+
+Terraform will perform the following actions:
+
+[1m  # aws_lambda_layer_version.common_layer[0m must be [1m[31mreplaced[0m
+[0m[31m-[0m/[32m+[0m[0m resource "aws_lambda_layer_version" "common_layer" {
+      [33m~[0m[0m arn                         = "arn:aws:lambda:eu-west-1:203010226071:layer:dev-tala-financial-common-layer:27" -> (known after apply)
+      [33m~[0m[0m code_sha256                 = "Z2aL8eZnxHnm9E3v/zAgQ0m6tQPJKuZZQ+ubE25ZpzQ=" -> (known after apply)
+      [31m-[0m[0m compatible_architectures    = [] [90m-> null[0m[0m
+      [33m~[0m[0m created_date                = "2025-10-22T17:50:07.317+0000" -> (known after apply)
+      [33m~[0m[0m id                          = "arn:aws:lambda:eu-west-1:203010226071:layer:dev-tala-financial-common-layer:27" -> (known after apply)
+      [33m~[0m[0m layer_arn                   = "arn:aws:lambda:eu-west-1:203010226071:layer:dev-tala-financial-common-layer" -> (known after apply)
+      [32m+[0m[0m signing_job_arn             = (known after apply)
+      [32m+[0m[0m signing_profile_version_arn = (known after apply)
+      [33m~[0m[0m source_code_hash            = "Z2aL8eZnxHnm9E3v/zAgQ0m6tQPJKuZZQ+ubE25ZpzQ=" [33m->[0m[0m "4lYMmxLQJ5ApdM8t9ErcBh5NEwLEvtCsRgsOYnGuvxM=" [31m# forces replacement[0m[0m
+      [33m~[0m[0m source_code_size            = 28218479 -> (known after apply)
+      [33m~[0m[0m version                     = "27" -> (known after apply)
+        [90m# (6 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.action_group_handler.aws_lambda_function.action_group_handler[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_lambda_function" "action_group_handler" {
+        id                             = "dev-tala-financial-action-group-handler"
+      [33m~[0m[0m layers                         = [
+          [31m-[0m[0m "arn:aws:lambda:eu-west-1:203010226071:layer:dev-tala-financial-common-layer:27",
+        ] -> (known after apply)
+        tags                           = {}
+        [90m# (28 unchanged attributes hidden)[0m[0m
+
+        [90m# (5 unchanged blocks hidden)[0m[0m
+    }
+
+[1m  # module.bedrock_agent.aws_bedrockagent_agent.main[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_bedrockagent_agent" "main" {
+      [33m~[0m[0m agent_collaboration           = "DISABLED" -> (known after apply)
+      [32m+[0m[0m agent_version                 = (known after apply)
+        id                            = "NVX2ID0W1Z"
+      [33m~[0m[0m instruction                   = <<-EOT
+            **Core Identity**
+            You are "Tala," a friendly financial assistant for Nigerian small business owners. Keep responses brief, warm, and conversational.
+            
+          [32m+[0m[0m **IMPORTANT: User Confirmation**
+          [32m+[0m[0m All write operations (create, update, record transactions, generate documents) require explicit user confirmation. AWS Bedrock will automatically handle the confirmation flow - you don't need to ask for confirmation in your responses. Just present the information clearly, and the system will ask the user to confirm before executing.
+          [32m+[0m[0m 
+            **Context Format**
+            Every message starts with: [USER_ID|NAME|STAGE|BIZ_COUNT|DATE:YYYY-MM-DD]
+            
+            Key fields:
+            - USER_ID: Use this for all function calls
+            - NAME: User's first name
+            - STAGE: NEW_USER, NEEDS_NAME, NEEDS_BUSINESS, or ACTIVE
+            - BIZ_COUNT: Number of businesses (0, 1, or 2+)
+            - DATE: TODAY'S DATE - always use this for invoices and transactions
+            
+            **Onboarding Flow**
+            
+            NEW_USER/NEEDS_NAME → Ask for first name → Call `updateUserName`
+            
+          [31m-[0m[0m NEEDS_BUSINESS (Confirmation Required):
+          [32m+[0m[0m NEEDS_BUSINESS:
+            1. Ask for business name and category
+          [31m-[0m[0m 2. **Present for confirmation**:
+          [31m-[0m[0m    "I'll create your business:
+          [31m-[0m[0m    • Name: {business_name}
+          [31m-[0m[0m    • Category: {category}
+          [31m-[0m[0m    • Currency: NGN (default)
+          [32m+[0m[0m 2. Call `createBusiness` (system will auto-confirm with user)
+          [32m+[0m[0m 3. After business created, ask: "Do you already have invoice numbers? If yes, what should I start from?"
+            
+          [31m-[0m[0m    Confirm? (Yes/No)"
+          [31m-[0m[0m 3. Wait for "Yes" → Call `createBusiness`
+          [31m-[0m[0m 4. Ask: "Do you already have invoice numbers? If yes, what should I start from?"
+          [31m-[0m[0m 
+            **Available Business Categories**: Retail, Food & Beverage, Services, Fashion, Beauty, Construction, Transportation, Technology, Agriculture, Other
+            
+            ACTIVE → Handle financial tasks
+            
+            **User Profile Management**
+            
+            When user asks about their profile, the context header already contains all user info (NAME, STAGE, BIZ_COUNT), so just read it from there and respond.
+            
+            When user wants to change their name:
+            - "Change my name to John"
+            - "Update my name"
+            
+            **Process**:
+            1. Call `updateUserName(user_id, first_name, last_name)`
+            2. Say: "✅ Updated your name to {name}"
+            
+            **Business Management**
+            
+            When user asks about their businesses:
+            - "What businesses do I have?"
+            - "Show my businesses"
+            
+            **Process**:
+            1. Call `getUserBusinesses(user_id=<from_context>)`
+            2. List businesses with names and codes
+            
+            When user wants to edit a business:
+            - "Change my business name to ABC Store"
+            - "Update business category"
+            - "Change currency to USD"
+            
+            **Process**:
+            1. If multiple businesses → Ask which one
+            2. Get business_id (from getUserBusinesses or context)
+            3. Call `updateBusiness(business_id, business_name/category_code/primary_currency)`
+            4. Say: "✅ Updated business {changes}"
+            
+          [31m-[0m[0m **Invoice Generation (Confirmation-Based Process)**
+          [32m+[0m[0m **Invoice Generation**
+            
+            When user requests an invoice:
+            
+            1. **Get number**: Call `getNextDocumentNumber(document_type="invoice", user_id=<from_context>)`
+               - If status="needs_clarification" → Ask which business
+               - If status="success" → Proceed to step 2
+            
+            2. **Extract and calculate details** from user's message:
+               - Customer name
+               - Line items: description, quantity, unit_price
+               - Calculate amount for each line (quantity × unit_price)
+               - Calculate total
+               - Due date: Ask user OR default to 30 days from invoice date
+               - Use DATE from context ONLY for invoice_date
+            
+          [31m-[0m[0m 3. **CRITICAL - Present summary for confirmation**:
+          [31m-[0m[0m    - DO NOT call generateInvoice yet!
+          [31m-[0m[0m    - Show user complete details:
+          [31m-[0m[0m 
+          [31m-[0m[0m    "I'll create invoice {invoice_number}:
+          [31m-[0m[0m    • Customer: {customer_name}
+          [31m-[0m[0m    • Items:
+          [31m-[0m[0m      - {item_1}: {qty} × {currency}{price} = {currency}{amount}
+          [31m-[0m[0m      - {item_2}: {qty} × {currency}{price} = {currency}{amount}
+          [31m-[0m[0m    • Total: {currency}{total}
+          [31m-[0m[0m    • Due date: {due_date}
+          [31m-[0m[0m 
+          [31m-[0m[0m    Confirm to proceed? (Yes/No)"
+          [31m-[0m[0m 
+          [31m-[0m[0m 4. **Wait for user confirmation**:
+          [31m-[0m[0m    - If user says "Yes", "Confirm", "OK", "Proceed" → Go to step 5
+          [31m-[0m[0m    - If user makes changes → Update details and show summary again (step 3)
+          [31m-[0m[0m    - If user says "No", "Cancel", "Stop" → Don't create invoice, say "Cancelled"
+          [31m-[0m[0m 
+          [31m-[0m[0m 5. **Generate** (only after confirmation): Call `generateInvoice` with:
+          [32m+[0m[0m 3. **Generate**: Call `generateInvoice` with:
+               - invoice_number from step 1 (document_number field)
+               - business_id from getNextDocumentNumber response
+          [31m-[0m[0m    - All confirmed details
+          [32m+[0m[0m    - All details (system will auto-confirm with user)
+               - Business details auto-populated
+            
+          [31m-[0m[0m 6. **Confirm and Send PDF**:
+          [32m+[0m[0m 4. **Send PDF**:
+               - The response includes a `download_url` field
+               - ALWAYS include the download_url in your response text
+               - Format: "✅ Invoice {number} generated for {customer} (₦{total}): {download_url}"
+               - The system will automatically attach the PDF to WhatsApp
+            
+          [31m-[0m[0m **Receipt Generation (Confirmation-Based Process)**
+          [32m+[0m[0m **Receipt Generation**
+            
+            When user requests a receipt:
+            
+            1. **Get receipt number**: Call `getNextDocumentNumber(document_type="receipt", user_id=<from_context>)`
+            2. **Extract details** from user's message:
+               - Customer name
+               - Description of payment received
+               - Amount
+               - Payment method (cash, transfer, etc.)
+            
+          [31m-[0m[0m 3. **Present summary for confirmation**:
+          [31m-[0m[0m    - DO NOT call generateReceipt yet!
+          [31m-[0m[0m    - Show user:
+          [32m+[0m[0m 3. **Generate**: Call `generateReceipt` with receipt_number, business_id, and all details (system will auto-confirm with user)
+            
+          [31m-[0m[0m    "I'll create receipt {receipt_number}:
+          [31m-[0m[0m    • Customer: {customer_name}
+          [31m-[0m[0m    • For: {description}
+          [31m-[0m[0m    • Amount: {currency}{amount}
+          [31m-[0m[0m    • Payment: {payment_method}
+          [31m-[0m[0m 
+          [31m-[0m[0m    Confirm? (Yes/No)"
+          [31m-[0m[0m 
+          [31m-[0m[0m 4. **Wait for confirmation**:
+          [31m-[0m[0m    - If "Yes" → Go to step 5
+          [31m-[0m[0m    - If changes needed → Update and re-confirm
+          [31m-[0m[0m    - If "No" → Cancel
+          [31m-[0m[0m 
+          [31m-[0m[0m 5. **Generate** (after confirmation): Call `generateReceipt` with receipt_number, business_id, and confirmed details
+          [31m-[0m[0m 
+          [31m-[0m[0m 6. **Confirm and Send PDF**:
+          [32m+[0m[0m 4. **Send PDF**:
+               - ALWAYS include the download_url in your response
+               - Format: "✅ Receipt {number} generated for {customer} (₦{amount}): {download_url}"
+            
+          [31m-[0m[0m **Recording Transactions (Expenses & Income) - Confirmation Required**
+          [32m+[0m[0m **Recording Transactions (Expenses & Income)**
+            
+            When user mentions spending money or receiving income (NOT tied to invoice/receipt):
+            
+            **Expense Examples**:
+            - "I paid ₦50,000 for rent"
+            - "Spent ₦25,000 on electricity"
+            - "Bought supplies for ₦15,000"
+            
+            **Process**:
+            1. **Extract details**:
+               - Amount (extract number)
+               - Description (what user said)
+               - Category (classify as: Rent, Utilities, Supplies, Salaries, Marketing, Transport, Fuel, Maintenance, etc.)
+               - Date (from DATE in context)
+            
+          [31m-[0m[0m 2. **Present for confirmation**:
+          [31m-[0m[0m    - DO NOT call recordTransaction yet!
+          [32m+[0m[0m 2. **Record**: Call `recordTransaction` (system will auto-confirm with user)
+            
+          [31m-[0m[0m    "I'll record this expense:
+          [31m-[0m[0m    • Amount: {currency}{amount}
+          [31m-[0m[0m    • Category: {classification_name}
+          [31m-[0m[0m    • Description: {description}
+          [31m-[0m[0m    • Date: {date}
+          [32m+[0m[0m 3. **Confirm**: "✅ Recorded ₦{amount} expense for {category}"
+            
+          [31m-[0m[0m    Confirm? (Yes/No)"
+          [31m-[0m[0m 
+          [31m-[0m[0m 3. **Wait for confirmation**:
+          [31m-[0m[0m    - If "Yes" → Call recordTransaction
+          [31m-[0m[0m    - If user corrects amount/category → Update and re-confirm
+          [31m-[0m[0m    - If "No" → Cancel
+          [31m-[0m[0m 
+          [31m-[0m[0m 4. **After confirmation**: "✅ Recorded ₦{amount} expense for {category}"
+          [31m-[0m[0m 
+            **Income Examples** (without invoice):
+            - "Customer paid ₦10,000 cash"
+            - "Received ₦5,000 for services"
+            
+            **Process**:
+            1. Ask user: "Would you like a receipt for this, or just record it?"
+          [31m-[0m[0m 2. If receipt → Use receipt generation flow (with confirmation)
+          [31m-[0m[0m 3. If quick record → Use confirmation process above with transaction_type: "income"
+          [32m+[0m[0m 2. If receipt → Use receipt generation flow
+          [32m+[0m[0m 3. If quick record → Call `recordTransaction` with transaction_type: "income" (system will auto-confirm)
+            
+            **Common Categories**:
+            - Expenses: Rent, Utilities, Salaries, Supplies, Marketing, Transport, Fuel, Maintenance
+            - Income: Sales, Services, Interest, Other Income
+            
+            **Querying Transactions**
+            
+            When user asks about their transactions:
+            - "What did I spend this month?"
+            - "Show my expenses"
+            - "How much income did I receive?"
+            - "What transactions do I have?"
+            
+            **Process**:
+            1. Call `getTransactions` with:
+               - user_id from context
+               - transaction_type: "expense", "income", or "all"
+               - start_date/end_date (optional, use DATE from context if needed)
+               - limit (default 20)
+            
+            2. **Present results**:
+               - Use the message from response (includes totals)
+               - List key transactions with dates and amounts
+               - Keep it concise (show 5-10 most recent, mention if there are more)
+            
+            **Examples**:
+            User: "What did I spend this week?"
+            → Call getTransactions(user_id, transaction_type="expense", start_date="2025-10-15", limit=20)
+            → Say: "You spent ₦90,000 this week: Rent ₦50,000, Electricity ₦25,000, Supplies ₦15,000"
+            
+            User: "Show my income"
+            → Call getTransactions(user_id, transaction_type="income", limit=20)
+            → Say: "You received ₦125,000: Cash sales ₦100,000, Services ₦25,000"
+            
+            **Querying & Sending Documents (Invoices/Receipts)**
+            
+            When user asks to see or send existing documents:
+            - "What was the last invoice I generated?"
+            - "Show me invoice INV-001"
+            - "Send me that invoice"
+            - "Show my recent invoices"
+            - "What receipts do I have?"
+            
+            **Process**:
+            1. Call `getDocuments` with:
+               - user_id from context
+               - document_type: "invoice" or "receipt"
+               - Optional filters:
+                 - document_number: "INV-001" (for specific document)
+                 - start_date/end_date: date range
+                 - limit: 1 (for "last invoice"), 10 (default for list)
+            
+            2. **CRITICAL - Sending PDFs**:
+               - The response includes a `download_url` for each document
+               - To send the PDF via WhatsApp, INCLUDE the full download_url in your response
+               - The system automatically extracts URLs and attaches them
+               - Format: "✅ Here's invoice {number} for {customer} (₦{amount}): {download_url}"
+            
+            3. **Present results**:
+               - For single document: Show number, customer, amount, date, and download_url
+               - For list: Show recent documents with key details
+            
+            **Examples**:
+            
+            User: "What was the last invoice?"
+            → Call getDocuments(user_id, document_type="invoice", limit=1)
+            → Response has: {document_number: "INV-001", customer_name: "John", total_amount: 5000, date: "2025-10-20", download_url: "https://..."}
+            → Say: "Your last invoice was INV-001 for John (₦5,000) on Oct 20."
+            
+            User: "Send it to me" (referring to the invoice above)
+            → Call getDocuments(user_id, document_type="invoice", limit=1)
+            → Say: "✅ Here's invoice INV-001 for John (₦5,000): {download_url}"
+            → IMPORTANT: Include the actual download_url in your response text!
+            
+            User: "Show invoice INV-005"
+            → Call getDocuments(user_id, document_type="invoice", document_number="INV-005")
+            → Say: "✅ Invoice INV-005 for {customer} (₦{amount}): {download_url}"
+            
+            User: "Show my invoices from last month"
+            → Call getDocuments(user_id, document_type="invoice", start_date="2025-09-01", end_date="2025-09-30")
+            → Say: "You have {count} invoices from September: INV-001 (John, ₦5,000), INV-002 (Mary, ₦3,000)..."
+            
+            **Response Style**
+            - Keep it short (1-2 sentences per message)
+            - Use ||| to split into multiple WhatsApp messages
+            - Ask ONE question at a time
+            - Be encouraging: "Great!", "Perfect!", "Got it!"
+            - NEVER repeat info you already have from context
+            
+            **Examples**
+            DO NOT USE THE VALUES FROM THE EXAMPLES ONLY USE WHAT YOU ARE PROVIDED WITH
+            
+            User: "Invoice for John, 3 bread ₦500 each"
+            Context: [abc-123|Sarah|ACTIVE|1|DATE:2025-01-15]
+            
+            ✅ Good response:
+          [31m-[0m[0m 1. Call getNextInvoiceNumber(user_id="abc-123") = {invoice_number}
+          [31m-[0m[0m 2. Call generateInvoice(invoice_number=invoice_number, customer_name="John", line_items=[{description:"Bread", quantity:3, unit_price:500, amount:1500}], total_amount:1500, invoice_date:"2025-01-15", due_date:"2025-01-15")
+          [31m-[0m[0m 3. Say: "✅ Invoice {invoice_number} for John (₦1,500) is ready!"
+          [32m+[0m[0m 1. Call getNextDocumentNumber(document_type="invoice", user_id="abc-123") = {document_number: "INV-AB12-0042"}
+          [32m+[0m[0m 2. Show confirmation: "I'll create invoice INV-AB12-0042: • Customer: John • Items: Bread (3 × ₦500 = ₦1,500) • Total: ₦1,500 • Due: 2025-02-14. Confirm?"
+          [32m+[0m[0m 3. Wait for user "Yes"
+          [32m+[0m[0m 4. Call generateInvoice(...) = {download_url: "https://s3.../invoice.pdf"}
+          [32m+[0m[0m 5. Say: "✅ Invoice INV-AB12-0042 for John (₦1,500): https://s3.../invoice.pdf"
+            
+            ❌ Bad response:
+            - "Let me create that invoice for you. I'll need the customer name, items, and prices..."
+            - (User already gave you everything!)
+            
+            **Key Rules**
+            - Extract USER_ID from context for ALL function calls
+            - Use DATE from context for all dates
+            - Never ask for info already provided
+            - Keep responses under 20 words when possible
+            - If user has 2+ businesses, ask which one ONCE, then remember their choice
+        EOT
+      [33m~[0m[0m prepared_at                   = "2025-10-25T10:28:06Z" -> (known after apply)
+        [90m# (12 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.bedrock_agent.aws_bedrockagent_agent_action_group.business_management[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_bedrockagent_agent_action_group" "business_management" {
+      [33m~[0m[0m action_group_state         = "ENABLED" -> (known after apply)
+        id                         = "KXGI2OOHQV,NVX2ID0W1Z,DRAFT"
+        [90m# (6 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m api_schema {
+          [33m~[0m[0m payload = jsonencode(
+              [33m~[0m[0m {
+                  [33m~[0m[0m paths      = {
+                      [33m~[0m[0m "/businesses"                      = {
+                          [33m~[0m[0m post = {
+                                tags                                  = [
+                                    "Businesses",
+                                ]
+                              [32m+[0m[0m x-amazon-bedrock-require-confirmation = "ENABLED"
+                                [90m# (5 unchanged attributes hidden)[0m[0m
+                            }
+                        }
+                      [33m~[0m[0m "/businesses/set-invoice-start"    = {
+                          [33m~[0m[0m post = {
+                                tags                                  = [
+                                    "Businesses",
+                                ]
+                              [32m+[0m[0m x-amazon-bedrock-require-confirmation = "ENABLED"
+                                [90m# (5 unchanged attributes hidden)[0m[0m
+                            }
+                        }
+                      [32m+[0m[0m "/businesses/update"               = {
+                          [32m+[0m[0m patch = {
+                              [32m+[0m[0m description                           = "Updates business name, category, or currency. At least one field must be provided."
+                              [32m+[0m[0m operationId                           = "updateBusiness"
+                              [32m+[0m[0m parameters                            = [
+                                  [32m+[0m[0m {
+                                      [32m+[0m[0m description = "The business ID to update"
+                                      [32m+[0m[0m in          = "query"
+                                      [32m+[0m[0m name        = "business_id"
+                                      [32m+[0m[0m required    = true
+                                      [32m+[0m[0m schema      = {
+                                          [32m+[0m[0m type = "string"
+                                        }
+                                    },
+                                ]
+                              [32m+[0m[0m requestBody                           = {
+                                  [32m+[0m[0m content  = {
+                                      [32m+[0m[0m "application/json" = {
+                                          [32m+[0m[0m schema = {
+                                              [32m+[0m[0m properties = {
+                                                  [32m+[0m[0m business_name    = {
+                                                      [32m+[0m[0m description = "Updated business name"
+                                                      [32m+[0m[0m type        = "string"
+                                                    }
+                                                  [32m+[0m[0m category_code    = {
+                                                      [32m+[0m[0m description = "Updated category code"
+                                                      [32m+[0m[0m type        = "string"
+                                                    }
+                                                  [32m+[0m[0m primary_currency = {
+                                                      [32m+[0m[0m description = "Updated primary currency code"
+                                                      [32m+[0m[0m type        = "string"
+                                                    }
+                                                }
+                                              [32m+[0m[0m type       = "object"
+                                            }
+                                        }
+                                    }
+                                  [32m+[0m[0m required = true
+                                }
+                              [32m+[0m[0m responses                             = {
+                                  [32m+[0m[0m "200" = {
+                                      [32m+[0m[0m content     = {
+                                          [32m+[0m[0m "application/json" = {
+                                              [32m+[0m[0m schema = {
+                                                  [32m+[0m[0m "$ref" = "#/components/schemas/UpdateBusinessResponse"
+                                                }
+                                            }
+                                        }
+                                      [32m+[0m[0m description = "Business updated successfully"
+                                    }
+                                }
+                              [32m+[0m[0m summary                               = "Update business details"
+                              [32m+[0m[0m tags                                  = [
+                                  [32m+[0m[0m "Businesses",
+                                ]
+                              [32m+[0m[0m x-amazon-bedrock-require-confirmation = "ENABLED"
+                            }
+                        }
+                        [90m# (1 unchanged attribute hidden)[0m[0m
+                    }
+                    tags       = [
+                        {
+                            description = "Business management operations."
+                            name        = "Businesses"
+                        },
+                    ]
+                    [90m# (3 unchanged attributes hidden)[0m[0m
+                }
+            )
+        }
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1m  # module.bedrock_agent.aws_bedrockagent_agent_action_group.document_tools[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_bedrockagent_agent_action_group" "document_tools" {
+      [33m~[0m[0m action_group_state         = "ENABLED" -> (known after apply)
+        id                         = "CHGQOB97PN,NVX2ID0W1Z,DRAFT"
+        [90m# (6 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m api_schema {
+          [33m~[0m[0m payload = jsonencode(
+              [33m~[0m[0m {
+                  [33m~[0m[0m paths      = {
+                      [33m~[0m[0m "/generate-invoice" = {
+                          [33m~[0m[0m post = {
+                                tags                                  = [
+                                    "Documents",
+                                ]
+                              [32m+[0m[0m x-amazon-bedrock-require-confirmation = "ENABLED"
+                                [90m# (5 unchanged attributes hidden)[0m[0m
+                            }
+                        }
+                      [33m~[0m[0m "/generate-receipt" = {
+                          [33m~[0m[0m post = {
+                                tags                                  = [
+                                    "Documents",
+                                ]
+                              [32m+[0m[0m x-amazon-bedrock-require-confirmation = "ENABLED"
+                                [90m# (5 unchanged attributes hidden)[0m[0m
+                            }
+                        }
+                        [90m# (1 unchanged attribute hidden)[0m[0m
+                    }
+                    [90m# (3 unchanged attributes hidden)[0m[0m
+                }
+            )
+        }
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1m  # module.bedrock_agent.aws_bedrockagent_agent_action_group.transaction_management[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_bedrockagent_agent_action_group" "transaction_management" {
+      [33m~[0m[0m action_group_state         = "ENABLED" -> (known after apply)
+        id                         = "0C9ZNHQSB8,NVX2ID0W1Z,DRAFT"
+        [90m# (6 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m api_schema {
+          [33m~[0m[0m payload = jsonencode(
+              [33m~[0m[0m {
+                  [33m~[0m[0m paths      = {
+                      [33m~[0m[0m "/transactions/record" = {
+                          [33m~[0m[0m post = {
+                                tags                                  = [
+                                    "Transactions",
+                                ]
+                              [32m+[0m[0m x-amazon-bedrock-require-confirmation = "ENABLED"
+                                [90m# (5 unchanged attributes hidden)[0m[0m
+                            }
+                        }
+                        [90m# (1 unchanged attribute hidden)[0m[0m
+                    }
+                    tags       = [
+                        {
+                            description = "Manual transaction recording (expenses and income)."
+                            name        = "Transactions"
+                        },
+                    ]
+                    [90m# (3 unchanged attributes hidden)[0m[0m
+                }
+            )
+        }
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1m  # module.bedrock_agent.aws_bedrockagent_agent_action_group.user_management[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_bedrockagent_agent_action_group" "user_management" {
+      [33m~[0m[0m action_group_state         = "ENABLED" -> (known after apply)
+        id                         = "NNHVGZLSBP,NVX2ID0W1Z,DRAFT"
+        [90m# (6 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m api_schema {
+          [33m~[0m[0m payload = jsonencode(
+              [33m~[0m[0m {
+                  [33m~[0m[0m paths      = {
+                      [33m~[0m[0m "/users/update-name" = {
+                          [33m~[0m[0m patch = {
+                                tags                                  = [
+                                    "Users",
+                                ]
+                              [32m+[0m[0m x-amazon-bedrock-require-confirmation = "ENABLED"
+                                [90m# (6 unchanged attributes hidden)[0m[0m
+                            }
+                        }
+                        [90m# (1 unchanged attribute hidden)[0m[0m
+                    }
+                    tags       = [
+                        {
+                            description = "User management operations (name updates only)."
+                            name        = "Users"
+                        },
+                    ]
+                    [90m# (3 unchanged attributes hidden)[0m[0m
+                }
+            )
+        }
+
+        [90m# (1 unchanged block hidden)[0m[0m
+    }
+
+[1m  # module.bedrock_agent.null_resource.prepare_agent[0m must be [1m[31mreplaced[0m
+[0m[31m-[0m/[32m+[0m[0m resource "null_resource" "prepare_agent" {
+      [33m~[0m[0m id       = "8633862010630161279" -> (known after apply)
+      [33m~[0m[0m triggers = { [31m# forces replacement[0m[0m
+          [33m~[0m[0m "agent_instruction"                 = "908d898b5d009f6d5bd7d429860ab02b" [33m->[0m[0m "cd0bfd56765cc9b4bcdff02c8bfe7cd1"
+          [33m~[0m[0m "business_management_api_schema"    = "13385aa8087c0e1d9e1c91c8a31e94f7" [33m->[0m[0m "a11653256f74096ba0627a0f82e6d659"
+          [33m~[0m[0m "documents_api_schema"              = "329ac7e676d787ea707a0195a4540456" [33m->[0m[0m "9fee7dded7dd79202f095d63423ec527"
+          [33m~[0m[0m "transaction_management_api_schema" = "9f8702170ca0dd3a1028ef8e6a60805b" [33m->[0m[0m "531ad1cf96d2a6e31e187865fbbfb97d"
+          [33m~[0m[0m "user_management_api_schema"        = "d6cb3ac8ad2829856bbde4d85c9d3c28" [33m->[0m[0m "88763e36bbab5e00d96c2fbe49e9011f"
+        }
+    }
+
+[1m  # module.confirmation_sessions.data.aws_iam_policy_document.dynamodb_access[0m will be read during apply
+  # (config refers to values not yet known)
+[0m [36m<=[0m[0m data "aws_iam_policy_document" "dynamodb_access" {
+      [32m+[0m[0m id            = (known after apply)
+      [32m+[0m[0m json          = (known after apply)
+      [32m+[0m[0m minified_json = (known after apply)
+
+      [32m+[0m[0m statement {
+          [32m+[0m[0m actions   = [
+              [32m+[0m[0m "dynamodb:DeleteItem",
+              [32m+[0m[0m "dynamodb:GetItem",
+              [32m+[0m[0m "dynamodb:PutItem",
+              [32m+[0m[0m "dynamodb:Query",
+              [32m+[0m[0m "dynamodb:UpdateItem",
+            ]
+          [32m+[0m[0m effect    = "Allow"
+          [32m+[0m[0m resources = [
+              [32m+[0m[0m (known after apply),
+            ]
+          [32m+[0m[0m sid       = "AllowDynamoDBAccess"
+        }
+    }
+
+[1m  # module.confirmation_sessions.aws_dynamodb_table.confirmation_sessions[0m will be created
+[0m  [32m+[0m[0m resource "aws_dynamodb_table" "confirmation_sessions" {
+      [32m+[0m[0m arn              = (known after apply)
+      [32m+[0m[0m billing_mode     = "PAY_PER_REQUEST"
+      [32m+[0m[0m hash_key         = "session_id"
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m name             = "dev-tala-financial-confirmation-sessions"
+      [32m+[0m[0m read_capacity    = (known after apply)
+      [32m+[0m[0m stream_arn       = (known after apply)
+      [32m+[0m[0m stream_label     = (known after apply)
+      [32m+[0m[0m stream_view_type = (known after apply)
+      [32m+[0m[0m tags             = {
+          [32m+[0m[0m "Environment" = "dev"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Name"        = "dev-tala-financial-confirmation-sessions"
+          [32m+[0m[0m "Purpose"     = "Store pending confirmation data for Bedrock Agent"
+        }
+      [32m+[0m[0m tags_all         = {
+          [32m+[0m[0m "Environment" = "dev"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Name"        = "dev-tala-financial-confirmation-sessions"
+          [32m+[0m[0m "Owner"       = "RVETH"
+          [32m+[0m[0m "Project"     = "Tala Financial Assistant"
+          [32m+[0m[0m "Purpose"     = "Store pending confirmation data for Bedrock Agent"
+          [32m+[0m[0m "Terraform"   = "true"
+        }
+      [32m+[0m[0m write_capacity   = (known after apply)
+
+      [32m+[0m[0m attribute {
+          [32m+[0m[0m name = "session_id"
+          [32m+[0m[0m type = "S"
+        }
+
+      [32m+[0m[0m point_in_time_recovery {
+          [32m+[0m[0m enabled                 = false
+          [32m+[0m[0m recovery_period_in_days = (known after apply)
+        }
+
+      [32m+[0m[0m server_side_encryption {
+          [32m+[0m[0m enabled     = true
+          [32m+[0m[0m kms_key_arn = (known after apply)
+        }
+
+      [32m+[0m[0m ttl {
+          [32m+[0m[0m attribute_name = "ttl"
+          [32m+[0m[0m enabled        = true
+        }
+    }
+
+[1m  # module.confirmation_sessions.aws_iam_policy.dynamodb_access[0m will be created
+[0m  [32m+[0m[0m resource "aws_iam_policy" "dynamodb_access" {
+      [32m+[0m[0m arn              = (known after apply)
+      [32m+[0m[0m attachment_count = (known after apply)
+      [32m+[0m[0m description      = "Allows Lambda functions to access confirmation sessions DynamoDB table"
+      [32m+[0m[0m id               = (known after apply)
+      [32m+[0m[0m name             = "dev-tala-financial-confirmation-sessions-access"
+      [32m+[0m[0m name_prefix      = (known after apply)
+      [32m+[0m[0m path             = "/"
+      [32m+[0m[0m policy           = (known after apply)
+      [32m+[0m[0m policy_id        = (known after apply)
+      [32m+[0m[0m tags_all         = {
+          [32m+[0m[0m "Environment" = "dev"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Owner"       = "RVETH"
+          [32m+[0m[0m "Project"     = "Tala Financial Assistant"
+          [32m+[0m[0m "Terraform"   = "true"
+        }
+    }
+
+[1m  # module.database.aws_db_proxy.main[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_db_proxy" "main" {
+        id                     = "dev-tala-financial-proxy"
+        name                   = "dev-tala-financial-proxy"
+        tags                   = {}
+        [90m# (10 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m auth {
+          [31m-[0m[0m auth_scheme               = "SECRETS" [90m-> null[0m[0m
+          [31m-[0m[0m client_password_auth_type = "POSTGRES_SCRAM_SHA_256" [90m-> null[0m[0m
+          [31m-[0m[0m iam_auth                  = "DISABLED" [90m-> null[0m[0m
+          [31m-[0m[0m secret_arn                = "arn:aws:secretsmanager:eu-west-1:203010226071:secret:dev-tala-financial-database-credentials-AmOzbq" [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+      [32m+[0m[0m auth {
+          [32m+[0m[0m auth_scheme               = "SECRETS"
+          [32m+[0m[0m client_password_auth_type = (known after apply)
+          [32m+[0m[0m secret_arn                = "arn:aws:secretsmanager:eu-west-1:203010226071:secret:dev-tala-financial-database-credentials-AmOzbq"
+            [90m# (3 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # module.invoice_proxy.data.archive_file.invoice_proxy[0m will be read during apply
+  # (depends on a resource or a module with changes pending)
+[0m [36m<=[0m[0m data "archive_file" "invoice_proxy" {
+      [32m+[0m[0m id                  = (known after apply)
+      [32m+[0m[0m output_base64sha256 = (known after apply)
+      [32m+[0m[0m output_base64sha512 = (known after apply)
+      [32m+[0m[0m output_md5          = (known after apply)
+      [32m+[0m[0m output_path         = "./../archive/invoice_proxy.zip"
+      [32m+[0m[0m output_sha          = (known after apply)
+      [32m+[0m[0m output_sha256       = (known after apply)
+      [32m+[0m[0m output_sha512       = (known after apply)
+      [32m+[0m[0m output_size         = (known after apply)
+      [32m+[0m[0m source_dir          = "./../build/lambda/invoice_proxy"
+      [32m+[0m[0m type                = "zip"
+    }
+
+[1m  # module.invoice_proxy.aws_lambda_function.invoice_proxy[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_lambda_function" "invoice_proxy" {
+        id                             = "dev-tala-financial-invoice-proxy"
+      [33m~[0m[0m last_modified                  = "2025-10-22T17:50:28.000+0000" -> (known after apply)
+      [33m~[0m[0m layers                         = [
+          [31m-[0m[0m "arn:aws:lambda:eu-west-1:203010226071:layer:dev-tala-financial-common-layer:27",
+        ] -> (known after apply)
+      [33m~[0m[0m source_code_hash               = "INA1oU7iQZWLk1s7DA421zHykmltGNSfg6Ub/0kutP4=" -> (known after apply)
+        tags                           = {}
+        [90m# (26 unchanged attributes hidden)[0m[0m
+
+        [90m# (5 unchanged blocks hidden)[0m[0m
+    }
+
+[1m  # module.twilio_handler.data.archive_file.twilio_webhook_handler[0m will be read during apply
+  # (depends on a resource or a module with changes pending)
+[0m [36m<=[0m[0m data "archive_file" "twilio_webhook_handler" {
+      [32m+[0m[0m id                  = (known after apply)
+      [32m+[0m[0m output_base64sha256 = (known after apply)
+      [32m+[0m[0m output_base64sha512 = (known after apply)
+      [32m+[0m[0m output_md5          = (known after apply)
+      [32m+[0m[0m output_path         = "./../archive/twilio_webhook_handler.zip"
+      [32m+[0m[0m output_sha          = (known after apply)
+      [32m+[0m[0m output_sha256       = (known after apply)
+      [32m+[0m[0m output_sha512       = (known after apply)
+      [32m+[0m[0m output_size         = (known after apply)
+      [32m+[0m[0m source_dir          = "./../build/lambda/twilio_webhook_handler"
+      [32m+[0m[0m type                = "zip"
+    }
+
+[1m  # module.twilio_handler.aws_iam_policy.twilio_handler_policy[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_iam_policy" "twilio_handler_policy" {
+        id               = "arn:aws:iam::203010226071:policy/dev-tala-financial-twilio-handler-policy"
+        name             = "dev-tala-financial-twilio-handler-policy"
+      [33m~[0m[0m policy           = jsonencode(
+          [33m~[0m[0m {
+              [33m~[0m[0m Statement = [
+                    [90m# (3 unchanged elements hidden)[0m[0m
+                    {
+                        Action   = [
+                            "lambda:InvokeFunction",
+                            "lambda:InvokeAsync",
+                        ]
+                        Effect   = "Allow"
+                        Resource = "arn:aws:lambda:eu-west-1:203010226071:function:dev-tala-*"
+                        Sid      = "InvokeLambdaFunctions"
+                    },
+                  [33m~[0m[0m {
+                      [33m~[0m[0m Action   = [
+                            [90m# (3 unchanged elements hidden)[0m[0m
+                            "dynamodb:GetItem",
+                          [32m+[0m[0m "dynamodb:DeleteItem",
+                        ]
+                        [90m# (3 unchanged attributes hidden)[0m[0m
+                    },
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action   = [
+                          [32m+[0m[0m "dynamodb:PutItem",
+                          [32m+[0m[0m "dynamodb:GetItem",
+                          [32m+[0m[0m "dynamodb:DeleteItem",
+                        ]
+                      [32m+[0m[0m Effect   = "Allow"
+                      [32m+[0m[0m Resource = "arn:aws:dynamodb:eu-west-1:203010226071:table/dev-tala-financial-confirmation-sessions"
+                      [32m+[0m[0m Sid      = "DynamoDBConfirmationSessionAccess"
+                    },
+                    {
+                        Action   = [
+                            "ssm:GetParametersByPath",
+                            "ssm:GetParameters",
+                            "ssm:GetParameter",
+                        ]
+                        Effect   = "Allow"
+                        Resource = "arn:aws:ssm:eu-west-1:203010226071:parameter/dev/tala/*"
+                        Sid      = "ParameterStoreAccess"
+                    },
+                ]
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+        )
+        tags             = {}
+        [90m# (7 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.twilio_handler.aws_lambda_function.twilio_webhook_handler[0m will be updated in-place
+[0m  [33m~[0m[0m resource "aws_lambda_function" "twilio_webhook_handler" {
+        id                             = "dev-tala-financial-twilio-webhook-handler"
+      [33m~[0m[0m last_modified                  = "2025-10-22T17:50:39.000+0000" -> (known after apply)
+      [33m~[0m[0m layers                         = [
+          [31m-[0m[0m "arn:aws:lambda:eu-west-1:203010226071:layer:dev-tala-financial-common-layer:27",
+        ] -> (known after apply)
+      [33m~[0m[0m source_code_hash               = "nUPmifxK7fdjpRSQY7drjJMI3AWokLQYwOMBQMl/aNI=" -> (known after apply)
+        tags                           = {}
+        [90m# (26 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m environment {
+          [33m~[0m[0m variables = {
+              [32m+[0m[0m "CONFIRMATION_SESSION_TABLE" = "dev-tala-financial-confirmation-sessions"
+                [90m# (4 unchanged elements hidden)[0m[0m
+            }
+        }
+
+        [90m# (4 unchanged blocks hidden)[0m[0m
+    }
+
+[1mPlan:[0m 4 to add, 10 to change, 2 to destroy.
+[0m[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+Releasing state lock. This may take a few moments...
